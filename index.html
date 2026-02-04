@@ -3,97 +3,108 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Katalog architecture & design</title>
+    <title>6Layers Architecture & Design</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
     <style>
-        body { font-family: 'Inter', sans-serif; background-color: #f4f7f6; }
-        .hero { background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d); color: white; padding: 80px 0; border-radius: 0 0 20px 20px; }
-        .card { border: none; border-radius: 15px; transition: transform 0.3s; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
-        .card:hover { transform: translateY(-10px); }
-        .card-img-top { height: 220px; object-fit: cover; }
-        .btn-wa { background-color: #25d366; color: white; border-radius: 10px; font-weight: bold; }
-        .btn-wa:hover { background-color: #128c7e; color: white; }
-        .filter-btn.active { background-color: #000; color: #fff; }
+        :root {
+            --bg-top: #f2ede4;
+            --bg-bottom: #cbd2d6;
+            --text-dark: #333;
+            --accent-gold: #c5a059;
+        }
+        body { 
+            background: linear-gradient(to bottom, var(--bg-top) 0%, var(--bg-top) 50%, var(--bg-bottom) 50%, var(--bg-bottom) 100%);
+            min-height: 100vh;
+            font-family: 'Arial', sans-serif;
+            color: var(--text-dark);
+            margin: 0; padding: 0;
+        }
+        .container-mobile { max-width: 480px; margin: 0 auto; padding: 40px 20px; text-align: center; }
+        .logo-img { width: 150px; margin-bottom: 20px; }
+        .title { font-size: 1.5rem; letter-spacing: 2px; margin-bottom: 50px; font-weight: 300; }
+        .intro-text { font-size: 0.9rem; line-height: 1.6; margin-bottom: 30px; padding: 0 10px; }
+        
+        /* List Layanan */
+        .service-list { text-align: left; display: inline-block; margin-bottom: 30px; font-size: 0.95rem; }
+        .service-item { margin-bottom: 8px; list-style: none; }
+
+        /* Card Produk untuk Katalog dari Sheets */
+        .catalog-card {
+            background: rgba(255, 255, 255, 0.8);
+            border: none;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            padding: 15px;
+            transition: 0.3s;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+        .catalog-card:hover { background: white; transform: scale(1.02); }
+
+        .footer-icons { font-size: 1.5rem; gap: 20px; display: flex; justify-content: center; margin-top: 40px; }
     </style>
 </head>
 <body>
 
-<header class="hero text-center mb-5">
-    <div class="container">
-        <h1 class="display-4 fw-bold">6 Layers arsitektur</h1>
-        <p class="lead">Dapatkan Penawaran Eksklusif Untuk Proyek Anda</p>
+<div class="container-mobile">
+    <div class="title">6Layers Architecture</div>
+    
+    <img src="https://i.ibb.co/vz6mD00/logo-placeholder.png" alt="6Layers Logo" class="logo-img">
+    
+    <div class="intro-section">
+        <h2 class="mb-3">Hallo 👋</h2>
+        <p class="intro-text">
+            Ingin bangunan impian Anda terwujud dengan indah tanpa ribet?<br>
+            <strong>6Layers</strong> hadir sebagai solusi desain bangunan dan konsultasi yang handal.
+        </p>
     </div>
-</header>
 
-<div class="container">
-    <div class="d-flex justify-content-center gap-2 mb-5">
-        <button class="btn btn-outline-dark filter-btn active" onclick="filterProduct('all')">Semua</button>
-        <button class="btn btn-outline-dark filter-btn" onclick="filterProduct('elektronik')">Elektronik</button>
-        <button class="btn btn-outline-dark filter-btn" onclick="filterProduct('fashion')">Fashion</button>
+    <hr style="width: 50px; margin: 20px auto; border-top: 2px solid var(--accent-gold);">
+
+    <div id="catalog-container">
+        <p>Memuat layanan...</p>
     </div>
 
-    <div class="row g-4" id="product-grid">
-        
-        <div class="col-6 col-md-4 col-lg-3 product-item elektronik">
-            <div class="card h-100">
-                <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500" class="card-img-top" alt="Headphone">
-                <div class="card-body text-center">
-                    <h5 class="card-title h6">Headset Gaming Pro</h5>
-                    <p class="text-danger fw-bold">Rp 850.000</p>
-                    <a href="https://wa.me/62812345678?text=Halo, saya mau tanya Headset Gaming" class="btn btn-wa btn-sm w-100">Pesan Sekarang</a>
-                </div>
-            </div>
-        </div>
-
-        <div class="col-6 col-md-4 col-lg-3 product-item fashion">
-            <div class="card h-100">
-                <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500" class="card-img-top" alt="Jam Tangan">
-                <div class="card-body text-center">
-                    <h5 class="card-title h6">Jam Tangan Minimalis</h5>
-                    <p class="text-danger fw-bold">Rp 1.200.000</p>
-                    <a href="https://wa.me/62812345678" class="btn btn-wa btn-sm w-100">Pesan Sekarang</a>
-                </div>
-            </div>
-        </div>
-
-        <div class="col-6 col-md-4 col-lg-3 product-item fashion">
-            <div class="card h-100">
-                <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500" class="card-img-top" alt="Sepatu">
-                <div class="card-body text-center">
-                    <h5 class="card-title h6">Sepatu Sport Red</h5>
-                    <p class="text-danger fw-bold">Rp 550.000</p>
-                    <a href="https://wa.me/62812345678" class="btn btn-wa btn-sm w-100">Pesan Sekarang</a>
-                </div>
-            </div>
-        </div>
-
+    <div class="footer-icons">
+        <span>💬</span> <span>✉️</span> <span>📷</span> <span>🌐</span>
     </div>
 </div>
 
-<footer class="text-center py-5 mt-5 text-muted small">
-    <p>&copy; 2026 Nama Toko Anda. Dibuat dengan Gemini AI.</p>
-</footer>
-
 <script>
-    function filterProduct(category) {
-        const items = document.querySelectorAll('.product-item');
-        const buttons = document.querySelectorAll('.filter-btn');
-        
-        buttons.forEach(btn => btn.classList.remove('active'));
-        event.target.classList.add('active');
+    // MASUKKAN LINK CSV GOOGLE SHEETS ANDA DISINI
+    const csvUrl = 'PASTE_LINK_CSV_ANDA_DI_SINI';
 
-        items.forEach(item => {
-            if (category === 'all' || item.classList.contains(category)) {
-                item.style.display = 'block';
-            } else {
-                item.style.display = 'none';
-            }
-        });
+    async function loadCatalog() {
+        try {
+            const response = await fetch(csvUrl);
+            const data = await response.text();
+            const rows = data.split('\n').slice(1);
+            const container = document.getElementById('catalog-container');
+            container.innerHTML = '';
+
+            rows.forEach(row => {
+                const [nama, deskripsi, emoji] = row.split(',');
+                if(nama) {
+                    container.innerHTML += `
+                        <div class="catalog-card shadow-sm">
+                            <div class="d-flex align-items-center">
+                                <span class="me-3 fs-4">${emoji || '🏢'}</span>
+                                <div class="text-start">
+                                    <div class="fw-bold">${nama}</div>
+                                    <div class="small text-muted">${deskripsi || ''}</div>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }
+            });
+        } catch (e) {
+            container.innerHTML = "<p>Gagal memuat data.</p>";
+        }
     }
+    loadCatalog();
 </script>
 
 </body>
-
 </html>
-
